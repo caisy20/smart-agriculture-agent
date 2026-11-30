@@ -1,0 +1,10 @@
+
+<svg viewBox="0 0 320 180" width="320" height="180" xmlns="http://www.w3.org/2000/svg">
+  <rect width="320" height="180" rx="8" fill="#eef2e6"/>
+  <path d="M160 160 C 100 130, 70 70, 150 18 C 230 70, 220 130, 160 160 Z" fill="#8cc06e" stroke="#6aa855" stroke-width="3"/>
+  <path d="M160 160 C 140 120, 150 70, 152 22" fill="none" stroke="#5b8a4a" stroke-width="2.5"/>
+  <g stroke="#5b8a4a" stroke-width="1.6" stroke-linecap="round">
+    <path d="M150 60 L110 48 M152 60 L190 52"/><path d="M147 90 L105 82 M153 90 L195 86"/><path d="M148 120 L112 116 M154 120 L192 118"/>
+  </g>
+  <text x="14" y="170" font-size="10" fill="#3f5e35">玉米 · 模拟实拍</text>
+</svg>

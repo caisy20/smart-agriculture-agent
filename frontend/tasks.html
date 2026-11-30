@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>任务 - 农田数字化管理平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css?v=3" />
+</head>
+<body class="data-page" data-page="tasks">
+
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 16c3-2 6-2 9 0s6 2 9 0M3 11c3-2 6-2 9 0s6 2 9 0M12 3v8M8.5 6.5C8.5 4.5 12 3 12 3s3.5 1.5 3.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span>农田数字化管理平台</span>
+    </a>
+    <nav id="site-nav" class="site-nav"></nav>
+    <div class="header-right">
+      <button id="btn-new-task" class="btn-press px-3.5 py-1.5 rounded-xl bg-[#2e7d32] hover:bg-[#246627] text-white text-xs font-semibold shadow-xs cursor-pointer">新建任务</button>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">任务</h1>
+        <p class="page-sub">田间巡检与农事执行任务 · 人工派单 · 复杂问题可交给 <a href="agent.html" style="color:#2e7d32;font-weight:600">Agent 助手</a> 分析</p>
+      </div>      <div class="day-picker">
+        <span class="dp-label">任务日期</span>
+        <input type="date" id="task-day" class="day-input" min="2026-10-31" max="2026-11-29" value="2026-11-29" />
+      </div>
+
+    </div>
+
+    <div class="grid-main-side">
+      <!-- 任务列表面板 -->
+      <div class="panel">
+        <div style="display:flex;align-items:center;gap:20px;border-bottom:1px solid #f1f5f9;margin-bottom:10px">
+          <button data-task-tab="待处理" class="task-tab py-2 text-[#2e7d32] font-bold border-b-2 border-[#2e7d32] cursor-pointer" style="border:none;border-bottom:2px solid #2e7d32;background:none">待处理</button>
+          <button data-task-tab="进行中" class="task-tab py-2 text-slate-500 hover:text-slate-800 cursor-pointer" style="border:none;background:none">进行中</button>
+          <button data-task-tab="已完成" class="task-tab py-2 text-slate-500 hover:text-slate-800 cursor-pointer" style="border:none;background:none">已完成</button>
+          <div style="flex:1"></div>
+          <input id="task-search" type="text" placeholder="搜索任务 / 区块编号" style="width:200px;border:1px solid #e2e8f0;border-radius:999px;padding:6px 14px;font-size:12px;outline:none;margin-bottom:6px" />
+        </div>
+        <div id="task-list"></div>
+      </div>
+
+      <!-- 任务详情抽屉 -->
+      <div>
+        <div class="drawer" id="task-detail-drawer">
+          <div class="panel-title">
+            任务详情
+            <span class="badge badge-slate" id="task-detail-id">001</span>
+          </div>
+          <div class="text-xs" style="margin-top:8px">
+            <div class="kv-row"><span class="kv-key">关联区块</span><span class="kv-val" id="task-detail-plot">--</span></div>
+            <div class="kv-row"><span class="kv-key">任务类型</span><span class="kv-val" id="task-detail-type">--</span></div>
+            <div class="kv-row"><span class="kv-key">计划时段</span><span class="kv-val" id="task-detail-time">--</span></div>
+            <div class="kv-row"><span class="kv-key">负责人</span><span class="kv-val" id="task-detail-assignee">--</span></div>
+            <div class="kv-row"><span class="kv-key">现场照片</span>
+              <span class="kv-val">
+                <button id="task-upload-photo-btn" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 font-semibold cursor-pointer transition-colors" style="font-size:11px">
+                  <span id="task-photo-status">待上传</span>
+                </button>
+              </span>
+            </div>
+          </div>
+          <div id="task-photo-thumb-card" class="agent-img cursor-pointer" title="点击切换现场实拍照片" style="margin-top:10px;display:none">
+            <!-- 本地 SVG 模拟田间实拍图（零外网依赖） -->
+            <svg viewBox="0 0 320 180" width="100%" height="auto">
+              <rect width="320" height="180" rx="8" fill="#dce8d4" />
+              <rect width="320" height="120" rx="8" fill="#cfe0bd" />
+              <path d="M0 90 Q80 70 160 88 T320 84 V120 H0 Z" fill="#b9d29f" />
+              <g stroke="#5b8a4a" stroke-width="3" stroke-linecap="round">
+                <path d="M40 110 V72 M48 110 V60" />
+                <path d="M100 112 V78 M108 112 V66 M116 112 V80" />
+                <path d="M170 110 V70 M178 110 V58" />
+                <path d="M230 112 V80 M238 112 V68 M246 112 V84" />
+              </g>
+              <g fill="#5b8a4a">
+                <ellipse cx="44" cy="64" rx="12" ry="5" />
+                <ellipse cx="112" cy="58" rx="13" ry="6" />
+                <ellipse cx="178" cy="52" rx="13" ry="6" />
+                <ellipse cx="242" cy="60" rx="13" ry="6" />
+              </g>
+              <circle cx="296" cy="22" r="14" fill="#f6e3a1" />
+              <path d="M0 150 Q160 138 320 150 V180 H0 Z" fill="#a9c48f" />
+              <text x="14" y="170" font-size="10" fill="#3f5e35">田间实拍 · 玉米拔节期（模拟图）</text>
+            </svg>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button id="task-start-btn" class="btn-press px-4 py-2 rounded-xl bg-[#2e7d32] hover:bg-[#246627] text-white text-xs font-bold shadow-md cursor-pointer">开始巡检</button>
+            <button id="task-submit-btn" class="btn-press px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-xs font-bold shadow-md cursor-pointer">提交结果</button>
+          </div>
+          <div id="task-live-badge" style="margin-top:10px;font-size:11px;color:#047857;font-weight:600">健康状态 · 任务待执行</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 模态框 -->
+  <div id="modal-backdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4">
+    <div class="float-card w-full max-w-md p-5 space-y-4 text-xs">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <h3 id="modal-title" class="text-sm font-bold text-slate-800">操作窗口</h3>
+        <button id="modal-close-btn" class="w-6 h-6 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div id="modal-body" class="space-y-3"></div>
+      <div id="modal-footer" class="flex justify-end gap-2 pt-2 border-t border-slate-100"></div>
+    </div>
+  </div>
+
+  <!-- Toast 容器 -->
+  <div id="toast-stack" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script src="js/data.js?v=2"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/store.js?v=1"></script>
+  <script src="js/api.js?v=7"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/tasks.js?v=2"></script>
+</body>
+</html>

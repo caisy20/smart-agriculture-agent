@@ -1,0 +1,14 @@
+
+<svg viewBox="0 0 320 180" width="320" height="180" xmlns="http://www.w3.org/2000/svg">
+  <rect width="320" height="180" rx="8" fill="#cbb890"/><rect width="320" height="110" rx="8" fill="#e8e0c8"/>
+  <path d="M0 110 Q160 96 320 110 V180 H0 Z" fill="#cbb890"/>
+  <g stroke="#4a7a3a" stroke-width="7" stroke-linecap="round"><path d="M120 130 V30"/><path d="M190 132 V44"/></g>
+  <g stroke="#5b9a4a" stroke-width="3" stroke-linecap="round">
+    <path d="M120 70 Q90 60 78 40"/><path d="M120 88 Q150 78 164 58"/><path d="M190 86 Q160 76 148 58"/><path d="M190 104 Q220 96 234 78"/>
+  </g>
+  <g fill="#5b9a4a">
+    <ellipse cx="78" cy="38" rx="14" ry="6" transform="rotate(-25 78 38)"/><ellipse cx="164" cy="56" rx="14" ry="6" transform="rotate(22 164 56)"/>
+    <ellipse cx="148" cy="56" rx="14" ry="6" transform="rotate(-22 148 56)"/><ellipse cx="234" cy="76" rx="14" ry="6" transform="rotate(20 234 76)"/>
+  </g>
+  <text x="14" y="170" font-size="10" fill="#5c4a2e">大豆 · 模拟实拍</text>
+</svg>

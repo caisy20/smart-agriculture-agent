@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent 助手 - 农田数字化管理平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css?v=18" />
+</head>
+<body class="data-page chat-page" data-page="agent">
+
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 16c3-2 6-2 9 0s6 2 9 0M3 11c3-2 6-2 9 0s6 2 9 0M12 3v8M8.5 6.5C8.5 4.5 12 3 12 3s3.5 1.5 3.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span>农田数字化管理平台</span>
+    </a>
+    <nav id="site-nav" class="site-nav"></nav>
+    <div class="header-right">
+      <span id="agent-status-light" class="agent-light" title="Agent 运行正常"></span>
+      <button id="btn-sec-manage" class="cap-btn" title="安全管理（能力网关）">
+        <span class="shield-dot" id="shield-dot"></span>
+        <svg class="shield-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2l8 3.5v5.2c0 5-3.4 9.6-8 11.3-4.6-1.7-8-6.3-8-11.3V5.5z" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9 11.5l2.2 2.2L15.5 9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        安全管理
+      </button>
+      <button id="btn-settings" class="chat-clear" title="运行信息与设置">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:4px"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55h.01a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z" stroke-linecap="round" stroke-linejoin="round"/></svg>设置
+      </button>
+      <button id="btn-sess-manage" class="chat-clear" title="对话管理">对话管理</button>
+    </div>
+  </header>
+
+  <div class="chat-shell">
+    <!-- 常用问题 -->
+    <div class="suggest-row">
+      <span style="font-size:12px;color:#94a3b8;align-self:center">试试问我：</span>
+      <button class="suggest-chip" data-q="B-05 是否缺水？">B-05 是否缺水？</button>
+      <button class="suggest-chip" data-q="A-11 病虫害情况如何？">A-11 病虫害情况如何？</button>
+      <button class="suggest-chip" data-q="今天天气怎么样？">今天天气怎么样？</button>
+      <button class="suggest-chip" data-q="今年总产量预估多少？">今年总产量预估多少？</button>
+      <button class="suggest-chip" data-q="玉米拔节期要注意什么？">玉米拔节期要注意什么？</button>
+      <button class="suggest-chip" data-q="新增一块地">新增一块地</button>
+    </div>
+
+    <!-- 对话列表 -->
+    <div id="chat-list" class="chat-list thin-scroll"></div>
+
+    <!-- 输入栏 -->
+    <div class="chat-input-bar">
+      <input id="chat-input" type="text" class="chat-input" placeholder="询问任意地块的墒情、病虫害、施肥、产量……（如：B-05 是否缺水？）" />
+      <button id="chat-send" class="chat-send" title="发送">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 安全管理面板（能力网关） -->
+  <div id="cap-backdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4">
+    <div class="float-card w-full max-w-lg p-5 text-xs flex flex-col max-h-[85vh]">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5 mb-3">
+        <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2">
+            <path d="M12 2l8 3.5v5.2c0 5-3.4 9.6-8 11.3-4.6-1.7-8-6.3-8-11.3V5.5z" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 11.5l2.2 2.2L15.5 9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          安全管理 · 能力网关
+        </h3>
+        <button id="cap-close" class="w-6 h-6 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <div class="cap-note" style="margin-bottom:10px">
+        Agent 自主编排：大模型在工作空间池内自主调用工具获取数据，每个工具执行前必须经<b>能力网关（gate.py，服务端强制鉴权）</b>放行；写操作提出后由你逐次审批，绝不自动执行。<br />
+        策略三态：<b style="color:#2e7d32">允许</b> = 直接执行 · <b style="color:#713f12">询问</b> = 每次由你审批 · <b style="color:#c2410c">禁止</b> = 一律拦截（只读工具仅提供 允许/禁止）。
+      </div>
+
+      <!-- 安全保护总开关 -->
+      <div class="flex items-center justify-between p-3 rounded-xl bg-emerald-50 border border-emerald-200" style="margin-bottom:8px">
+        <div>
+          <div class="font-bold text-slate-800" style="font-size:12px">安全保护模式（主锁）</div>
+          <div class="text-[11px] text-slate-500">打开 = 所有权限锁定为「禁止」（红灯）；关闭 = 所有能力一律放行（绿灯，仅演示对比）</div>
+        </div>
+        <label class="cap-switch">
+          <input type="checkbox" id="cap-protect" />
+          <span class="cap-track"><span class="cap-thumb"></span></span>
+        </label>
+      </div>
+
+      <!-- 快捷预设 -->
+      <div class="cap-presets" style="margin-bottom:6px">
+        <button class="preset-btn" data-preset="default">恢复默认</button>
+        <button class="preset-btn" data-preset="all-allow">全部允许</button>
+        <button class="preset-btn" data-preset="all-ask">全部询问</button>
+        <button class="preset-btn" data-preset="all-deny">全部禁止</button>
+      </div>
+
+      <!-- 保护关闭时的提示（由 agent.js 按保护状态显隐） -->
+      <div id="cap-off-banner" class="cap-off-banner hidden">
+        ⚠ 安全保护已关闭：所有能力一律放行。修改任一权限或使用预设，将自动开启保护。
+      </div>
+
+      <!-- 工具列表（由 agent.js 按实际架构分组渲染：只读工具 / 写操作） -->
+      <div id="cap-skill-list" class="thin-scroll overflow-y-auto pr-1 space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- 设置面板（运行信息） -->
+  <div id="set-backdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4">
+    <div class="float-card w-full max-w-lg p-5 text-xs flex flex-col max-h-[85vh]">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5 mb-3">
+        <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55h.01a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          设置 · 运行信息
+        </h3>
+        <button id="set-close" class="w-6 h-6 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <div class="set-section">
+        <div class="set-sec-title">大脑</div>
+        <div class="set-row"><span class="set-k">模型</span><span class="set-v">Qwen / Qwen3.8-Flash-Next（ModelScope，OpenAI 兼容接口）</span></div>
+        <div class="set-row"><span class="set-k">编排方式</span><span class="set-v">自主编排：工作空间池 + 工具调用循环（最多 6 轮）</span></div>
+        <div class="set-row"><span class="set-k">思维链</span><span class="set-v">每条回答下方「AI 思维链」可展开查看</span></div>
+      </div>
+
+      <div class="set-section">
+        <div class="set-sec-title">后端服务 <button id="svc-refresh" class="set-refresh">刷新</button></div>
+        <div id="set-svc-list"></div>
+        <div class="set-row" style="padding-top:6px"><span class="set-v dim">状态灯 = 当前权限状态：有「禁止」= 红 · 有「询问」= 黄 · 全部「允许」= 绿</span></div>
+      </div>
+
+      <div class="set-section">
+        <div class="set-sec-title">入口</div>
+        <div class="set-row"><a class="set-link" href="data-log.html">数据端日志（采集任务与心跳检测）→</a></div>
+        <div class="set-row"><a class="set-link" href="#" id="set-go-sec">安全管理（能力网关）→</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 对话管理面板（查看/进入/删除历史对话） -->
+  <div id="sess-backdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4">
+    <div class="float-card w-full max-w-lg p-5 text-xs flex flex-col max-h-[85vh]">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5 mb-3">
+        <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          对话管理
+        </h3>
+        <div class="flex items-center gap-2">
+          <button id="sess-new" class="set-refresh">＋ 新对话</button>
+          <button id="sess-close" class="w-6 h-6 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center cursor-pointer">✕</button>
+        </div>
+      </div>
+      <div id="sess-list" class="thin-scroll overflow-y-auto pr-1 space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- 全局确认弹窗（删除对话等） -->
+  <div id="modal-backdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-[60] hidden items-center justify-center p-4">
+    <div id="modal-box" class="float-card w-full max-w-md p-5 space-y-4 text-xs">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <h3 id="modal-title" class="text-sm font-bold text-slate-800">操作窗口</h3>
+        <button id="modal-close-btn" class="w-6 h-6 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div id="modal-body" class="space-y-3"></div>
+      <div id="modal-footer" class="flex justify-end gap-2 pt-2 border-t border-slate-100"></div>
+    </div>
+  </div>
+
+  <!-- Toast 容器（z 高于面板遮罩，保证弹窗清晰可见） -->
+  <div id="toast-stack" class="fixed top-20 left-1/2 -translate-x-1/2 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script src="js/data.js?v=2"></script>
+  <script src="js/utils.js?v=5"></script>
+  <script src="js/store.js?v=1"></script>
+  <script src="js/api.js?v=7"></script>
+  <script src="js/skills.js?v=2"></script>
+  <script src="js/agent-gate.js"></script>
+  <script src="js/agent-core.js?v=3"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/agent.js?v=19"></script>
+</body>
+</html>

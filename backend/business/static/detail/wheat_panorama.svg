@@ -1,0 +1,16 @@
+
+<svg viewBox="0 0 320 180" width="320" height="180" xmlns="http://www.w3.org/2000/svg">
+  <rect width="320" height="180" rx="8" fill="#cfe0d8"/><rect width="320" height="130" rx="8" fill="#dce8d4"/><circle cx="296" cy="22" r="14" fill="#f6e3a1"/>
+  <path d="M0 90 Q80 70 160 88 T320 84 V130 H0 Z" fill="#d9cf8f"/>
+  <g stroke="#a8872f" stroke-width="3" stroke-linecap="round">
+    <path d="M30 112 V78 M38 112 V64"/><path d="M80 114 V82 M88 114 V70 M96 114 V84"/>
+    <path d="M140 112 V76 M148 112 V62"/><path d="M200 114 V84 M208 114 V72 M216 114 V86"/><path d="M270 112 V80 M278 112 V66"/>
+  </g>
+  <g fill="#c9a227">
+    <ellipse cx="34" cy="70" rx="12" ry="5"/><ellipse cx="84" cy="62" rx="13" ry="6"/><ellipse cx="144" cy="56" rx="13" ry="6"/>
+    <ellipse cx="204" cy="64" rx="13" ry="6"/><ellipse cx="274" cy="58" rx="12" ry="5"/>
+  </g>
+  <path d="M0 150 Q160 138 320 150 V180 H0 Z" fill="#cbb890"/>
+  <path d="M120 130 L200 130 L170 180 L150 180 Z" fill="#e5dcc3"/>
+  <text x="14" y="170" font-size="10" fill="#3f5e35">小麦 · 模拟实拍</text>
+</svg>

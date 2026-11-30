@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>农田数字化管理平台 - 地块总览</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css?v=3" />
+</head>
+<body class="select-none" data-page="index">
+
+  <!-- ==================== 顶部全局导航栏 ==================== -->
+  <header class="fixed top-0 left-0 right-0 h-14 bg-white/95 backdrop-blur-md border-b border-slate-200/85 z-30 flex items-center justify-between px-3 sm:px-5 shadow-2xs">
+    <!-- 左侧品牌 Logo -->
+    <div class="flex items-center gap-3 min-w-0">
+      <a href="index.html" class="flex items-center gap-2.5 text-left cursor-pointer group shrink-0 no-underline">
+        <div class="w-8 h-8 rounded-lg bg-[#2e7d32] group-hover:bg-[#256628] text-white flex items-center justify-center shadow-xs transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16c3-2 6-2 9 0s6 2 9 0" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 11c3-2 6-2 9 0s6 2 9 0" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v8M8.5 6.5C8.5 4.5 12 3 12 3s3.5 1.5 3.5 3.5" />
+          </svg>
+        </div>
+        <span class="text-base sm:text-[17px] font-bold tracking-tight text-slate-800 whitespace-nowrap">农田数字化管理平台</span>
+      </a>
+    </div>
+
+    <!-- 中央板块导航（6 页面，由 nav.js 渲染） -->
+    <nav id="site-nav" class="site-nav mx-3"></nav>
+
+    <!-- 右侧操作按钮组 -->
+    <div class="flex items-center gap-2 shrink-0">
+      <div id="dynamic-header-actions" class="hidden sm:flex items-center gap-2"></div>
+      <button id="header-notify-btn" class="relative p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer" title="系统预警与巡检提醒">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M13.7 21a2 2 0 01-3.4 0" stroke-linecap="round" />
+        </svg>
+        <span id="notify-badge" class="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-orange-500 text-white text-[10px] font-bold flex items-center justify-center">3</span>
+      </button>
+      <button id="header-reset-btn" class="p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer" title="复位地图视角">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== 左侧深绿图标菜单栏（板块入口） ==================== -->
+  <div class="fixed left-0 top-14 bottom-0 w-12 bg-[#224628] flex flex-col items-center py-3 gap-1 z-30">
+    <button id="rail-panel-toggle" class="w-9 h-9 rounded-lg bg-white/15 text-white flex items-center justify-center cursor-pointer transition-colors" title="收起/展开地块面板">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    </button>
+    <a href="monitor.html" class="w-9 h-9 rounded-lg text-white/60 hover:bg-white/10 hover:text-white flex items-center justify-center cursor-pointer transition-colors" title="数据监测">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7h6v6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a href="crop.html" class="w-9 h-9 rounded-lg text-white/60 hover:bg-white/10 hover:text-white flex items-center justify-center cursor-pointer transition-colors" title="作物状态">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V10" stroke-linecap="round"/><path d="M12 10c0-4 3-7 8-7 0 5-3 8-8 8z" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12c-3-2-7-1-9 2 3 1 7 0 9-2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a href="events.html" class="w-9 h-9 rounded-lg text-white/60 hover:bg-white/10 hover:text-white flex items-center justify-center cursor-pointer transition-colors" title="事件记录">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.7 21a2 2 0 01-3.4 0" stroke-linecap="round"/></svg>
+    </a>
+    <a href="tasks.html" class="w-9 h-9 rounded-lg text-white/60 hover:bg-white/10 hover:text-white flex items-center justify-center cursor-pointer transition-colors" title="任务">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="18" rx="2"/><path d="M8 10h8M8 14h8M8 18h5" stroke-linecap="round"/></svg>
+    </a>
+    <a href="agent.html" class="w-9 h-9 rounded-lg text-white/60 hover:bg-white/10 hover:text-white flex items-center justify-center cursor-pointer transition-colors" title="Agent 助手">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <div class="flex-1"></div>
+    <button id="rail-toggle-satellite" class="w-9 h-9 rounded-lg text-white/60 hover:bg-white/10 hover:text-white flex items-center justify-center cursor-pointer transition-colors" title="切换卫星影像模式">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <!-- ==================== 全屏本地交互地图 Canvas ==================== -->
+  <canvas id="map-canvas"></canvas>
+
+  <!-- 地图左下角缩放/底图快捷控制 -->
+  <div class="fixed bottom-4 left-[60px] z-20 flex items-center gap-1.5 float-card px-2 py-1.5 text-xs">
+    <button id="zoom-in-btn" class="w-7 h-7 rounded-lg hover:bg-slate-100 flex items-center justify-center font-bold text-slate-700 cursor-pointer" title="放大">+</button>
+    <span id="zoom-level-text" class="px-1.5 text-[11px] font-medium text-slate-500">100%</span>
+    <button id="zoom-out-btn" class="w-7 h-7 rounded-lg hover:bg-slate-100 flex items-center justify-center font-bold text-slate-700 cursor-pointer" title="缩小">−</button>
+    <button id="map-basemap-toggle" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-[#2e7d32] hover:bg-emerald-100 font-medium text-[11px] cursor-pointer transition-colors">
+      路网底图
+    </button>
+  </div>
+
+  <!-- 地图鼠标悬停 Tooltip -->
+  <div id="map-hover-tooltip" class="fixed pointer-events-none z-40 hidden bg-slate-900/92 text-white px-3 py-2 rounded-xl text-xs shadow-lg border border-white/10">
+    <div class="flex items-center gap-1.5">
+      <span id="tt-code" class="font-bold">A-02</span>
+      <span id="tt-status" class="px-1.5 py-0.5 rounded-sm text-[10px] bg-white/15">异常</span>
+    </div>
+    <div id="tt-sub" class="text-[11px] text-slate-300 mt-0.5">玉米 · 3.8 亩 · 湿度 48%</div>
+  </div>
+
+  <!-- ==================== 地块总览视图 ==================== -->
+  <section id="view-overview" class="view-layer">
+    <!-- 左侧悬浮面板：搜索 / 模块摘要卡 / 筛选 / 地块列表（收起/展开由左侧导航栏第一个图标控制） -->
+    <aside id="overview-panel" class="fixed top-[68px] left-[60px] bottom-4 w-[300px] max-w-[calc(100vw-80px)] float-card z-20 flex flex-col overflow-hidden text-xs transition-all duration-300">
+      <!-- 面板标题行 -->
+      <div class="flex items-center justify-between px-3 pt-2.5 pb-1.5 border-b border-slate-100">
+        <span class="font-bold text-slate-800">地块面板</span>
+      </div>
+
+      <!-- 搜索框 -->
+      <div class="p-3 pb-2 border-b border-slate-100">
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
+          <input id="overview-search-left" type="text" placeholder="搜索地块编号/作物/状态" class="w-full pl-8 pr-7 py-2 rounded-xl bg-slate-50 border border-slate-200/85 focus:bg-white focus:border-[#2e7d32] text-xs outline-none transition-all" />
+          <button id="overview-clear-search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <!-- 可滚动区：模块摘要卡 / 筛选 / 地块列表（面板内上下滑动） -->
+      <div id="overview-panel-scroll" class="flex-1 overflow-y-auto thin-scroll min-h-0">
+
+      <!-- 模块摘要卡（部分内容 + 扩展按钮进入完整板块页） -->
+      <div class="p-3 pb-2 border-b border-slate-100">
+        <div id="overview-module-cards" class="module-grid"></div>
+      </div>
+
+      <!-- 作物 & 状态筛选 Chips -->
+      <div class="p-3 pb-2 border-b border-slate-100 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-slate-400 text-[11px] font-medium">作物类型</span>
+          <span id="overview-match-count" class="text-slate-500 font-medium">共 46 块</span>
+        </div>
+        <div id="overview-crop-chips" class="flex flex-wrap gap-1.5">
+          <button data-crop="全部" class="ov-crop-chip px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer bg-[#2e7d32] text-white">全部</button>
+          <button data-crop="小麦" class="ov-crop-chip px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer bg-white text-slate-600 border border-slate-200 hover:border-emerald-400">小麦</button>
+          <button data-crop="玉米" class="ov-crop-chip px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer bg-white text-slate-600 border border-slate-200 hover:border-emerald-400">玉米</button>
+          <button data-crop="大豆" class="ov-crop-chip px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer bg-white text-slate-600 border border-slate-200 hover:border-emerald-400">大豆</button>
+          <button data-crop="休耕" class="ov-crop-chip px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer bg-white text-slate-600 border border-slate-200 hover:border-emerald-400">休耕</button>
+        </div>
+        <div class="pt-1.5">
+          <span class="text-slate-400 text-[11px] font-medium">监测状态</span>
+        </div>
+        <div id="overview-status-chips" class="flex flex-wrap gap-1.5">
+          <button data-status="全部" class="ov-status-chip px-2.5 py-0.5 rounded-md text-[11px] font-medium cursor-pointer bg-emerald-50 text-[#2e7d32] border border-emerald-400 font-bold">全部</button>
+          <button data-status="健康" class="ov-status-chip px-2.5 py-0.5 rounded-md text-[11px] font-medium cursor-pointer bg-white text-slate-600 border border-slate-200 hover:border-emerald-300">健康</button>
+          <button data-status="一般" class="ov-status-chip px-2.5 py-0.5 rounded-md text-[11px] font-medium cursor-pointer bg-white text-slate-600 border border-slate-200 hover:border-emerald-300">一般</button>
+          <button data-status="异常" class="ov-status-chip px-2.5 py-0.5 rounded-md text-[11px] font-medium cursor-pointer bg-white text-slate-600 border border-slate-200 hover:border-emerald-300">异常</button>
+          <button data-status="休耕" class="ov-status-chip px-2.5 py-0.5 rounded-md text-[11px] font-medium cursor-pointer bg-white text-slate-600 border border-slate-200 hover:border-emerald-300">休耕</button>
+          <button data-status="待确认" class="ov-status-chip px-2.5 py-0.5 rounded-md text-[11px] font-medium cursor-pointer bg-white text-slate-600 border border-slate-200 hover:border-emerald-300">待确认</button>
+        </div>
+      </div>
+
+      <!-- 列表表头 -->
+      <div class="grid grid-cols-12 px-3 py-2 text-[11px] text-slate-400 border-b border-slate-100">
+        <span class="col-span-3">区块编号</span>
+        <span class="col-span-3">作物/面积</span>
+        <span class="col-span-4">状态/时间</span>
+        <span class="col-span-2 text-right">操作</span>
+      </div>
+
+      <!-- 交互式地块列表 -->
+      <div id="overview-plot-list" class="divide-y divide-slate-100"></div>
+
+      </div><!-- /可滚动区 -->
+    </aside>
+
+    <!-- 地图顶部悬浮搜索框 -->
+    <div class="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 float-card px-3 py-2 w-[320px] max-w-[50vw]">
+      <div class="relative">
+        <svg class="w-3.5 h-3.5 absolute left-1.5 top-1/2 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
+        <input id="overview-search-map" type="text" placeholder="搜索地块编号/作物/状态" class="w-full pl-8 bg-transparent text-xs text-slate-700 placeholder-slate-400 outline-none" />
+      </div>
+    </div>
+
+    <!-- 地图中下部悬浮图例胶囊 -->
+    <div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-20 float-card px-3 py-2 flex items-center gap-2 text-[11px]">
+      <span class="text-slate-400">图例</span>
+      <button data-legend-status="健康" class="ov-legend-btn flex items-center gap-1.5 px-1.5 py-0.5 rounded-md hover:bg-slate-50 cursor-pointer">
+        <span class="w-2 h-2 rounded-full" style="background:#57a85d"></span>健康
+      </button>
+      <button data-legend-status="一般" class="ov-legend-btn flex items-center gap-1.5 px-1.5 py-0.5 rounded-md hover:bg-slate-50 cursor-pointer">
+        <span class="w-2 h-2 rounded-full" style="background:#e8df63"></span>一般
+      </button>
+      <button data-legend-status="异常" class="ov-legend-btn flex items-center gap-1.5 px-1.5 py-0.5 rounded-md hover:bg-slate-50 cursor-pointer">
+        <span class="w-2 h-2 rounded-full" style="background:#e69646"></span>异常
+      </button>
+      <button data-legend-status="休耕" class="ov-legend-btn flex items-center gap-1.5 px-1.5 py-0.5 rounded-md hover:bg-slate-50 cursor-pointer">
+        <span class="w-2 h-2 rounded-full" style="background:#9ac7c4"></span>休耕
+      </button>
+    </div>
+
+    <!-- 右侧悬浮「区块属性」抽屉卡片 -->
+    <aside id="overview-right-drawer" class="fixed top-[68px] right-4 w-[286px] max-w-[calc(100vw-32px)] float-card z-20 overflow-hidden transition-all duration-300">
+      <div class="flex items-center justify-between px-4 pt-3 pb-2">
+        <span class="font-bold text-slate-800 text-sm">区块属性</span>
+        <button id="close-overview-drawer" class="w-6 h-6 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div class="px-4 pb-4 text-xs space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500">区块编号</span>
+          <span id="attr-code" class="font-bold text-slate-800 text-sm">A-02</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500">种植作物</span>
+          <span id="attr-crop" class="font-semibold text-slate-800">玉米</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500">物候期</span>
+          <span id="attr-phenology" class="font-semibold text-slate-800">拔节期</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500">面积</span>
+          <span id="attr-area" class="font-semibold text-slate-800">3.8亩</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500">土壤湿度</span>
+          <span id="attr-moisture" class="font-semibold text-slate-800">48%</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500">土壤温度</span>
+          <span id="attr-temp" class="font-semibold text-slate-800">26℃</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500">NDVI</span>
+          <span id="attr-ndvi" class="px-2 py-0.5 rounded-md bg-emerald-50 text-[#2e7d32] font-bold">76</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500">状态</span>
+          <span id="attr-status-pill" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-orange-100 text-orange-700">异常</span>
+        </div>
+        <div class="pt-1.5 border-t border-slate-100">
+          <a id="attr-advice-btn" href="plot.html?code=A-02" title="查看该区块完整详情" class="text-right font-semibold text-slate-800 hover:text-[#2e7d32] flex items-center gap-1 cursor-pointer transition-colors no-underline justify-end">
+            建议<span id="attr-advice" class="font-semibold">本周三前完成巡检</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ==================== 模态框（上传影像 / 新增区块 / 通知中心） ==================== -->
+  <div id="modal-backdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4">
+    <div id="modal-box" class="float-card w-full max-w-md p-5 space-y-4 text-xs">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <h3 id="modal-title" class="text-sm font-bold text-slate-800">操作窗口</h3>
+        <button id="modal-close-btn" class="w-6 h-6 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div id="modal-body" class="space-y-3"></div>
+      <div id="modal-footer" class="flex justify-end gap-2 pt-2 border-t border-slate-100"></div>
+    </div>
+  </div>
+
+  <!-- 全局轻提示 Toast 容器 -->
+  <div id="toast-stack" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script src="js/data.js?v=2"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/store.js?v=1"></script>
+  <script src="js/api.js?v=7"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/index.js?v=1"></script>
+</body>
+</html>

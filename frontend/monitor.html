@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数据监测 - 农田数字化管理平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css?v=5" />
+</head>
+<body class="data-page" data-page="monitor">
+
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 16c3-2 6-2 9 0s6 2 9 0M3 11c3-2 6-2 9 0s6 2 9 0M12 3v8M8.5 6.5C8.5 4.5 12 3 12 3s3.5 1.5 3.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span>农田数字化管理平台</span>
+    </a>
+    <nav id="site-nav" class="site-nav"></nav>
+    <div class="header-right">
+      <button id="btn-export-soil" class="btn-press px-3.5 py-1.5 rounded-xl bg-[#2e7d32] hover:bg-[#246627] text-white text-xs font-semibold shadow-xs cursor-pointer">导出报告</button>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">数据监测</h1>
+        <p class="page-sub">数据更新于 2026-11-29 08:45 · 传感器在线 46/46 · 采样间隔 15 分钟</p>
+      </div>      <div class="day-picker">
+        <span class="dp-label">数据日期</span>
+        <input type="date" id="mon-day" class="day-input" min="2026-10-31" max="2026-11-29" value="2026-11-29" />
+      </div>
+
+    </div>
+
+    <!-- 预警横幅 -->
+    <div class="banner-warn" style="margin-bottom:12px">
+      <span class="b-icon">!</span>
+      <span id="monitor-alert-text">正在汇总今日农情预警…</span>
+    </div>
+
+    <!-- 传感器指标 -->
+    <div class="stat-grid" style="margin-bottom:12px">
+      <div class="stat-card">
+        <div class="stat-label">土壤湿度（均值）</div>
+        <div class="stat-value" id="stat-moisture">--</div>
+        <div class="stat-sub">适宜区间 45%–65%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">土壤温度（均值）</div>
+        <div class="stat-value" id="stat-soil-temp">--</div>
+        <div class="stat-sub">10cm 土层 · 有利于根系生长</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">空气湿度</div>
+        <div class="stat-value" id="stat-air-humidity">--</div>
+        <div class="stat-sub">冠层传感器</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">光照强度</div>
+        <div class="stat-value" id="stat-light">--</div>
+        <div class="stat-sub">峰值 52.4 klx</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">24h 累计降水</div>
+        <div class="stat-value green" id="stat-rain24h">--</div>
+        <div class="stat-sub">雨量计自动采集</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">风速 / 风向</div>
+        <div class="stat-value" id="stat-wind">--</div>
+        <div class="stat-sub">10m 高处测风</div>
+      </div>
+    </div>
+
+    <!-- 上海天气（今天走实时接口，切换到过去日期自动走历史接口） -->
+    <div class="panel" style="margin-bottom:12px">
+      <div class="panel-title">
+        上海天气
+        <span class="badge badge-teal" id="w-day-label"></span>
+      </div>
+      <div class="weather-today" style="margin:10px 0 12px">
+        <div class="w-icon" id="w-icon"></div>
+        <div>
+          <div class="w-temp-big"><span id="w-temp">--</span><span class="deg" id="w-temp-unit"> ℃</span></div>
+          <div style="font-size:12px;color:#64748b;margin-top:2px" id="w-desc">正在获取上海天气…</div>
+        </div>
+        <div class="w-metrics" id="w-metrics"></div>
+      </div>
+      <div class="w-7d" id="w-strip"></div>
+    </div>
+
+    <!-- 双图表 -->
+    <div class="grid-2" style="margin-bottom:12px">
+      <div class="panel">
+        <div class="panel-title">
+          近 30 天土壤湿度
+          <span class="text-[11px] text-[#2e7d32] font-medium" id="soil-chart-hover-info">悬停折线节点查看逐日墒情</span>
+        </div>
+        <div style="height:110px;margin-top:8px">
+          <svg id="soil-trend-svg" viewBox="0 0 900 92" preserveAspectRatio="none" style="width:100%;height:100%;overflow:visible">
+            <defs>
+              <linearGradient id="soilAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2e7d32" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#2e7d32" stop-opacity="0.02" />
+              </linearGradient>
+            </defs>
+            <line x1="48" y1="14" x2="876" y2="14" stroke="#f1f5f9" stroke-width="1" />
+            <line x1="48" y1="44" x2="876" y2="44" stroke="#f1f5f9" stroke-width="1" />
+            <line x1="48" y1="74" x2="876" y2="74" stroke="#f1f5f9" stroke-width="1" />
+            <path id="soil-area-path" d="" fill="url(#soilAreaGrad)" />
+            <path id="soil-line-path" d="" fill="none" stroke="#2e7d32" stroke-width="2.4" stroke-linecap="round" />
+            <g id="soil-chart-points"></g>
+            <g id="soil-chart-labels"></g>
+          </svg>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">
+          近 30 天气温与降水
+          <span class="text-[11px] text-slate-400 font-medium">绿线气温 · 蓝柱降水</span>
+        </div>
+        <div style="height:110px;margin-top:8px">
+          <svg id="temp-rain-svg" viewBox="0 0 900 92" preserveAspectRatio="none" style="width:100%;height:100%;overflow:visible">
+            <line x1="48" y1="14" x2="876" y2="14" stroke="#f1f5f9" stroke-width="1" />
+            <line x1="48" y1="74" x2="876" y2="74" stroke="#f1f5f9" stroke-width="1" />
+            <g id="rain-bars"></g>
+            <path id="temp-line-path" d="" fill="none" stroke="#2e7d32" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5 4" />
+            <g id="temp-points"></g>
+            <g id="temp-labels"></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- 区块监测明细表 -->
+    <div class="panel">
+      <div class="panel-title">
+        区块监测明细
+        <span class="text-[11px] text-slate-400 font-medium">点击行可查看该区块详情</span>
+      </div>
+      <div style="margin-top:10px">
+        <div class="dt-head" style="grid-template-columns: 80px 1fr 1fr 1fr 1fr 1fr 84px">
+          <span>区块</span><span>作物</span><span>土壤湿度</span><span>土壤温度</span><span>肥力</span><span>pH 值</span><span style="text-align:right">状态</span>
+        </div>
+        <div id="monitor-sample-tbody" class="thin-scroll" style="max-height:420px;overflow-y:auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 模态框（监测明细详情） -->
+  <div id="modal-backdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4">
+    <div id="modal-box" class="float-card w-full max-w-md p-5 space-y-4 text-xs">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <h3 id="modal-title" class="text-sm font-bold text-slate-800">操作窗口</h3>
+        <button id="modal-close-btn" class="w-6 h-6 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div id="modal-body" class="space-y-3"></div>
+      <div id="modal-footer" class="flex justify-end gap-2 pt-2 border-t border-slate-100"></div>
+    </div>
+  </div>
+
+  <!-- Toast 容器 -->
+  <div id="toast-stack" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script src="js/data.js?v=2"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/store.js?v=1"></script>
+  <script src="js/api.js?v=7"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/monitor.js?v=11"></script>
+</body>
+</html>

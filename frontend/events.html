@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>事件记录 - 农田数字化管理平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css?v=3" />
+</head>
+<body class="data-page" data-page="events">
+
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 16c3-2 6-2 9 0s6 2 9 0M3 11c3-2 6-2 9 0s6 2 9 0M12 3v8M8.5 6.5C8.5 4.5 12 3 12 3s3.5 1.5 3.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span>农田数字化管理平台</span>
+    </a>
+    <nav id="site-nav" class="site-nav"></nav>
+    <div class="header-right"></div>
+  </header>
+
+  <div class="page-wrap">
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">事件记录</h1>
+        <p class="page-sub" id="events-sub">田间全量事件时间线 · 任务执行与 Agent 动态会自动写入</p>
+      </div>      <div class="day-picker">
+        <span class="dp-label">事件日期</span>
+        <input type="date" id="ev-day" class="day-input" min="2026-10-31" max="2026-11-29" value="2026-11-29" />
+      </div>
+
+    </div>
+
+    <!-- 筛选面板 -->
+    <div class="panel" style="margin-bottom:12px">
+      <div class="chip-row" style="margin-bottom:10px">
+        <span style="font-size:12px;color:#94a3b8;margin-right:2px">类型</span>
+        <button data-etype="全部" class="ev-type-chip chip chip-active">全部</button>
+        <button data-etype="异常预警" class="ev-type-chip chip">异常预警</button>
+        <button data-etype="农事操作" class="ev-type-chip chip">农事操作</button>
+        <button data-etype="系统通知" class="ev-type-chip chip">系统通知</button>
+        <button data-etype="Agent 动态" class="ev-type-chip chip">Agent 动态</button>
+      </div>
+      <div class="chip-row">
+        <span style="font-size:12px;color:#94a3b8;margin-right:2px">级别</span>
+        <button data-elevel="全部" class="ev-level-chip chip chip-active">全部</button>
+        <button data-elevel="critical" class="ev-level-chip chip">严重</button>
+        <button data-elevel="warn" class="ev-level-chip chip">警告</button>
+        <button data-elevel="info" class="ev-level-chip chip">提示</button>
+        <div style="flex:1"></div>
+        <input id="events-search" type="text" placeholder="搜索事件 / 区块编号" style="width:220px;border:1px solid #e2e8f0;border-radius:999px;padding:6px 14px;font-size:12px;outline:none" />
+      </div>
+    </div>
+
+    <div class="grid-main-side">
+      <!-- 事件时间线 -->
+      <div class="panel">
+        <div class="panel-title">事件时间线 <span class="text-[11px] text-slate-400 font-medium" id="events-count"></span></div>
+        <div id="event-list" style="margin-top:6px"></div>
+      </div>
+
+      <!-- 事件详情抽屉 -->
+      <div>
+        <div class="drawer" id="event-detail-drawer">
+          <div class="panel-title" style="margin-bottom:4px">事件详情</div>
+          <div class="text-xs" style="margin-top:8px">
+            <div class="kv-row"><span class="kv-key">类型</span><span class="kv-val"><span class="badge" id="ev-detail-type">--</span></span></div>
+            <div class="kv-row"><span class="kv-key">级别</span><span class="kv-val" id="ev-detail-level">--</span></div>
+            <div class="kv-row"><span class="kv-key">关联区块</span><span class="kv-val" id="ev-detail-plot">--</span></div>
+            <div class="kv-row"><span class="kv-key">发生时间</span><span class="kv-val" id="ev-detail-time">--</span></div>
+            <div class="kv-row"><span class="kv-key">状态</span><span class="kv-val"><span class="pill" id="ev-detail-status">--</span></span></div>
+          </div>
+          <div style="margin-top:10px;font-size:12px;color:#334155;line-height:1.7" id="ev-detail-desc"></div>
+          <div id="ev-detail-advice" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:#f0f7f0;border:1px solid #d5e8d7;color:#2e7d32;font-size:12px;line-height:1.6"></div>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+            <button id="ev-btn-done" class="action-btn">标记已处理</button>
+            <a id="ev-btn-task" class="action-btn" style="text-decoration:none" href="tasks.html">生成巡检任务 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 容器 -->
+  <div id="toast-stack" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script src="js/data.js?v=2"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/store.js?v=1"></script>
+  <script src="js/api.js?v=7"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/events.js?v=3"></script>
+</body>
+</html>

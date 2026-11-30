@@ -1,0 +1,73 @@
+/* css/style.css — 基础重置、地图画布、悬浮卡片、滚动条与动效 */
+* {
+      box-sizing: border-box;
+      font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--agri-bg);
+      color: #1e293b;
+    }
+
+    /* 全屏本地地图 Canvas */
+    #map-canvas {
+      position: fixed;
+      top: 56px;
+      left: 48px;
+      right: 0;
+      bottom: 0;
+      width: calc(100vw - 48px);
+      height: calc(100vh - 56px);
+      display: block;
+      z-index: 1;
+      touch-action: none;
+    }
+
+    /* 悬浮玻璃拟态卡片 */
+    .float-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 10px 28px -6px rgba(15, 23, 42, 0.12), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+      border-radius: 14px;
+    }
+
+    /* 自定义优雅滚动条 */
+    .thin-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .thin-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 999px;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.7);
+    }
+
+    /* 按钮气泡按压反馈 */
+    .btn-press {
+      transition: transform 0.14s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-press:active {
+      transform: scale(0.97);
+    }
+
+    /* SVG 折线与圆环过渡 */
+    .chart-point {
+      transition: r 0.16s ease, fill 0.16s ease;
+      cursor: pointer;
+    }
+    .chart-point:hover {
+      r: 6;
+    }
+  
