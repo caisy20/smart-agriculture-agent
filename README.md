@@ -1,6 +1,6 @@
 # 农田数字化管理平台
 
-智慧农业 Agent 助手项目的 Web 系统。**四层架构**：前端 / 业务后端（FastAPI）/ Agent 后端（FastAPI）/ MySQL。美术基调见 [参考style.md](./参考style.md)。
+智慧农业 Agent 助手项目的 Web 系统。**四层架构**：前端 / 业务后端（FastAPI）/ Agent 后端（FastAPI）/ MySQL。美术基调已固化于前端样式体系（css/tokens.css 等）。
 
 ## 架构总览
 
