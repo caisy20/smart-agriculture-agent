@@ -35,8 +35,6 @@ D:\田野
 │  └─ agent/           # config.py / db.py / gate.py / kb.py / http_client.py / main.py
 │                      # core/{intents,answers,svg,geometry}.py · skills/registry.py · routers/{chat,capabilities,execute,knowledge}.py
 ├─ database/           # schema.sql / seed.sql 数据源 / init_db.py（建库+灌种子，可重复执行）
-├─ start.bat           # 一键启动两端并打开平台
-├─ code_artifact.html  # 最早的单文件 Demo（仅存档）
 └─ 参考style.md / 项目概述.md
 ```
 
@@ -52,9 +50,10 @@ D:\田野
 
 1. 确保 MySQL 已启动（本机 8.0，root/123456）
 2. 首次初始化数据库：`python database/init_db.py`
-3. 一键启动：双击 `start.bat`（或分别执行）
+3. 分别启动三个后端（Agent 端需先设置环境变量 MODELSCOPE_API_KEY）
    - 业务端：`cd backend/business && python -m uvicorn main:app --port 8000`
    - Agent 端：`cd backend/agent && python -m uvicorn main:app --port 8001`
+   - 数据端：`cd backend/data && python -m uvicorn main:app --port 8002`
 4. 访问 http://127.0.0.1:8000（前端由业务端托管）
 
 前端也可直接双击 HTML 打开（后端不可用时自动降级为本地演示数据）。
