@@ -35,7 +35,7 @@ D:\田野
 │  └─ agent/           # config.py / db.py / gate.py / kb.py / http_client.py / main.py
 │                      # core/{intents,answers,svg,geometry}.py · skills/registry.py · routers/{chat,capabilities,execute,knowledge}.py
 ├─ database/           # schema.sql / seed.sql 数据源 / init_db.py（建库+灌种子，可重复执行）
-└─ 参考style.md / 项目概述.md
+└─ 项目概述.md
 ```
 
 ## 设计文档（各端）
